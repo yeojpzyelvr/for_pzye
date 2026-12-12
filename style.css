@@ -1,0 +1,43 @@
+:root{--pink:#ffc2da;--blush:#ffe4ef;--hot:#e8397d;--rose:#9e1038;--white:#fff}
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:20px;overflow-x:hidden;
+  font-family:Quicksand,system-ui,sans-serif;font-weight:700;color:var(--rose);text-align:center;
+  background:radial-gradient(circle,#ffffff80 4px,transparent 5px) 0 0/44px 44px,var(--pink)}
+main{position:relative;z-index:1;width:min(420px,100%)}
+.scene{display:none;flex-direction:column;align-items:center;gap:14px;padding:28px 20px;
+  background:var(--blush);border:6px solid var(--white);border-radius:40px;box-shadow:0 12px 0 #e8397d40}
+.scene.active{display:flex;animation:pop .6s cubic-bezier(.2,1.5,.4,1)}
+h1{font:400 clamp(1.9rem,8vw,2.5rem)/1.15 "Cherry Bomb One",cursive;color:var(--hot)}
+.hint{font-size:.9rem;opacity:.8}
+button{font:inherit;cursor:pointer;border:0}
+button:focus-visible{outline:4px solid var(--rose);outline-offset:4px}
+
+#envelope{position:relative;width:200px;height:130px;margin:14px 0;border-radius:14px;overflow:hidden;
+  background:var(--white);animation:wiggle 2s infinite}
+#envelope::before{content:"";position:absolute;inset:0 0 45% 0;background:var(--pink);
+  clip-path:polygon(0 0,100% 0,50% 100%)}
+.seal{position:absolute;left:50%;top:55%;transform:translate(-50%,-50%);font-size:2.6rem}
+
+#heart{font-size:5rem;width:160px;height:160px;border-radius:50%;touch-action:none;user-select:none;
+  -webkit-user-select:none;-webkit-touch-callout:none;
+  background:conic-gradient(var(--hot) calc(var(--p,0)*1%),var(--white) 0);animation:beat 1.2s infinite}
+#paws{min-height:2rem;font-size:1.3rem;letter-spacing:4px}
+
+.puppy{width:min(280px,80%);max-height:42vh;object-fit:contain;animation:bob 2.5s ease-in-out infinite}
+.happy{animation:jump .7s ease-in-out infinite}
+.buttons{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:16px}
+#yes,#no{padding:12px 30px;border-radius:99px;font-size:1.15rem}
+#yes{background:var(--hot);color:var(--white);box-shadow:0 5px 0 var(--rose);transition:font-size .25s,padding .25s}
+#no{background:var(--white);color:var(--rose);box-shadow:0 5px 0 #c98aa3}
+.shake{animation:shake .4s}
+
+#sky span{position:fixed;bottom:-40px;pointer-events:none;animation:float linear forwards}
+
+@keyframes pop{from{transform:scale(.6);opacity:0}}
+@keyframes wiggle{0%,70%,100%{rotate:0deg}78%{rotate:-6deg}86%{rotate:6deg}}
+@keyframes beat{50%{scale:1.08}}
+@keyframes bob{50%{translate:0 -8px}}
+@keyframes jump{50%{translate:0 -18px;rotate:3deg}}
+@keyframes shake{25%{translate:-10px}75%{translate:10px}}
+@keyframes float{to{transform:translateY(-115vh) rotate(40deg)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}#sky{display:none}}
