@@ -60,15 +60,7 @@ $('no').onclick = () => {
   card.style.animation = 'shake .4s';
 };
 
-$('yes').onclick = async () => {
+$('yes').onclick = () => {
   show('s4');
   for (let i = 0; i < 60; i++) setTimeout(float, i * 50, i % 3 ? '💖' : '🌹');
-  try {
-    const res = await fetch('index.php', {
-      method: 'POST',
-      body: new URLSearchParams({ answer: 'yes', noes })
-    });
-    const data = await res.json();
-    if (data.saved) $('sent').textContent = 'Your yes has been saved 💌';
-  } catch (e) { /* the celebration still works without PHP */ }
 };
